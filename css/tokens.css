@@ -1,9 +1,11 @@
+/* & 글자만 똑바른 모양으로 교체 (Noto Serif KR, SIL OFL) */
+@font-face{font-family:"Upright Amp";font-weight:400 700;src:url(data:font/woff2;base64,d09GMgABAAAAAAP8ABIAAAAAB1AAAAOcAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGYFwGyAcSAZgP1NUQVQqADQRCAqCDIILATYCJAMICwYABCAFhBgHIAwHFyQYBhsTBig+DW+M0PUXKuTE4qCbgkDGMWbXyFU/nW2aIWEif0r+f2uv9+1OCoDzmULAH4gSVyBV1jn1dXFlXYUWyKMLATXW9jCvJIbEZ6aLVqqoRZUUtVGCevYIlZv/m7WGYJylY4IWFuB/gaXr+Rj7gA78CM9y98/30LJayz6hgJq3oC2hMNTAEmmeUN0hmuqr9v11cvq9iJIAMCyBllCaYGa78YAHNB/upl3cXQIhZRKE8frBBpxYYoP7YItP9X8Iee20M4P06U/V/zI1sQTneQBj0QQ0IrMbyxOotDdYjeqLQrlSwOuT3GqeqcK9Wq5ii8riRH/LEIQckAAAAczumrrhaei7i6kIWvtT3jBaB5wxP/SeBMkwcY6MODMxtNpVhdB5iZzWkxhi+gOOOeOu5HhgWXLyoAqKm1Kcwga7fS47r0zQ442n4tFYt5uZXbhEKlM60HopLTLhIgQgBQTY54JLaN7bgwGwAwBInXbrvYyupWvpWrqWrj1WKwJus6RQ+FJB2E5qAAw9+qmNNQggkIedPNBXP9aHdkrKZBALthAigKCKTwq3Cz3THgQ4gQAXCPP9gQwxAAEBQAXhDwABIAJOEBHgBIYDGIYAysib4osAQJtilK+oAWxipbEBByArVphN2DpvALD/MNmdJrR499nwIXTffpt22n89FIffy+VKwHTjjacX2r7H/ujn++9o8XbQuYuKpGsOLvuO+e7r5/mPIJaZM1tL5fX2OOwLjoGlhEdfM7xbt5q0wyMGR8Ocuv4ZJ6vq5iTv9pA/Je2sb9N20CwOmBcbfi0JbzIO4GnCzN3Rb//Efi8a0wx6p0YnpkebW5cXptU1U0PZhMOi1Ou2ndofbf1G27rbuweH3zYP+BkPAAAEELxpJ7GTn/+QLP4E+LxaAPis9yBAugHsIgAAArbwf7L/JBoAhJNC8k89yZamp1a0r76C9/ZKEVHKXgDzEBik1bwhOOS+IZq2tc+SRo1V//Vd6oPVQYQD4c7AkSSPJbhpcFZmFnUMSGtlx3XwiHPx4tQCMjISGpk2nW8YOc03s1tclIkGo6+QEcdN8UoJ8uGGTOJ6FGSkOA0L8gvI4EZ4eQRlRU3y8suKcEqxMjIzszHoZ9Gkz5gxfZraCgixGlYDZn+VkhYUF8NHJaCvuFOdOZyF0Y02iXIK865OH68Cr6hSK9vJbZjLnRdRFdFrZ0pd2w5x7QjbEwrQ77/+SPGYEyBCgS9fAQAA) format("woff2");unicode-range:U+26}
 /* 디자인 토큰: 색, 서체, 간격은 여기서만 바꿉니다 */
 :root{
   color-scheme:light;
   --sage:#A45E3E; --sage-deep:#7E4329; --ivory:#FDF9EF; --sand:#E8D3BE; --sand-soft:#F6EADB; --ink:#2B1B14; --olive:#CDA184;
   --ink-soft:#6B574B; --rule:#E2D2BF; --error:#9A3B2C;
-  --serif:"Playfair Display","Noto Serif KR",AppleMyungjo,Batang,serif;
+  --serif:"Upright Amp","Playfair Display","Noto Serif KR",AppleMyungjo,Batang,serif;
   --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --t-hero:clamp(38px,5.7vw,84px); --t-xl:clamp(34px,5vw,72px); --t-h2:clamp(30px,3.9vw,56px); --t-h3:clamp(21px,1.9vw,28px); --t-big:clamp(18px,1.5vw,22px); --t-body:17px;
   --pad:clamp(80px,11vw,168px); --gut:max(20px,4.6vw); --max:1320px; --ease:cubic-bezier(.2,.7,.2,1); --bar:76px;
