@@ -1,0 +1,11 @@
+/* 디자인 토큰: 색, 서체, 간격은 여기서만 바꿉니다 */
+:root{
+  color-scheme:light;
+  --sage:#A45E3E; --sage-deep:#7E4329; --ivory:#FDF9EF; --sand:#E8D3BE; --sand-soft:#F6EADB; --ink:#2B1B14; --olive:#CDA184;
+  --ink-soft:#6B574B; --rule:#E2D2BF; --error:#9A3B2C;
+  --serif:"Playfair Display","Noto Serif KR",AppleMyungjo,Batang,serif;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --t-hero:clamp(38px,5.7vw,84px); --t-xl:clamp(34px,5vw,72px); --t-h2:clamp(30px,3.9vw,56px); --t-h3:clamp(21px,1.9vw,28px); --t-big:clamp(18px,1.5vw,22px); --t-body:17px;
+  --pad:clamp(80px,11vw,168px); --gut:max(20px,4.6vw); --max:1320px; --ease:cubic-bezier(.2,.7,.2,1); --bar:76px;
+}
+@media(max-width:760px){:root{--bar:64px;--t-body:16px}}
