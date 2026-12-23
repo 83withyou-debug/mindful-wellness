@@ -1,5 +1,5 @@
 // 공통 컴포넌트와 페이지 화면. 데이터는 content.js에서만 가져옵니다.
-import { SITE, CONTACT, IMAGES, PROGRAMS, VALUES, STEPS, AGES, WELLNESS, FOUNDER, PARTNER_POINTS, PARTNER_NOTICE, ORG, NAV } from './content.js';
+import { SITE, INQUIRY, IMAGES, PROGRAMS, VALUES, STEPS, AGES, WELLNESS, FOUNDER, PARTNER_POINTS, PARTNER_NOTICE, ORG, NAV } from './content.js';
 import { SIGNATURE } from './signature.js';
 
 export const ROUTES = ['home', 'about', 'program', ...PROGRAMS.map(p => 'program-' + p.id), 'wellness', 'partners', 'organizations', 'contact', 'privacy', '404'];
@@ -31,13 +31,13 @@ const lines = a => a.map(t => `<span class="ln">${t}</span>`).join(' ');
 const list = (a, cls = 'plain') => `<ul class="${cls}">${a.map(t => `<li>${t}</li>`).join('')}</ul>`;
 function pic(key, { cls = '', eager = false, mobile } = {}) {
   const i = IMAGES[key], m = mobile && IMAGES[mobile];
-  return `<figure class="pic ${cls}"><div class="frame"><picture>${m ? `<source media="(max-width:760px)" srcset="${asset(m.src)}" width="${m.w}" height="${m.h}">` : ''}<img src="${asset(i.src)}" width="${i.w}" height="${i.h}" alt="${i.alt}"${i.pos ? ` style="object-position:${i.pos}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></picture></div>${i.pending ? `<figcaption>${i.pending}</figcaption>` : ''}</figure>`;
+  return `<figure class="pic ${cls}"><div class="frame"><picture>${m ? `<source media="(max-width:760px)" srcset="${asset(m.src)}" width="${m.w}" height="${m.h}">` : ''}<img src="${asset(i.src)}" width="${i.w}" height="${i.h}" alt="${i.alt}"${i.pos ? ` style="object-position:${i.pos}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></picture></div></figure>`;
 }
 const pageHead = (h, lead, extra = '') => `<header class="wrap pagehead"><h1 tabindex="-1">${lines(h)}</h1><div class="lead"><p>${lead}</p>${extra}</div></header>`;
 
 const programCard = p => `<li><a class="card" href="${url('program-' + p.id)}">${pic(p.img)}<h3>${p.ko}</h3><p class="en">${p.en}</p><p>${p.short}</p></a></li>`;
 const programGrid = (skip) => `<ul class="cards ${skip ? 'four' : ''}">${PROGRAMS.filter(p => p.id !== skip).map(programCard).join('')}</ul>`;
-const founderBlock = (h = 'h2') => `<div class="wrap founder">${pic('founder')}<div><${h} class="sign"><span>${FOUNDER.name} 대표</span><svg viewBox="${SIGNATURE.viewBox}" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.2" fill-rule="evenodd" d="${SIGNATURE.path}"/></svg></${h}><p class="role">${FOUNDER.role}<span class="en">${FOUNDER.roleEn}</span></p><p class="big">${FOUNDER.intro}</p>${FOUNDER.groups.map(([t, a], i) => `<details class="fold" ${i < 1 ? 'open' : ''}><summary>${t}</summary>${list(a)}</details>`).join('')}</div></div>`;
+const founderBlock = () => `<div class="wrap founder"><div class="who-is"><h2 class="sign"><span>${FOUNDER.name} 대표</span><svg viewBox="${SIGNATURE.viewBox}" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.2" fill-rule="evenodd" d="${SIGNATURE.path}"/></svg></h2><p class="role">${FOUNDER.role}<span class="en">${FOUNDER.roleEn}</span></p></div><div><p class="xbig">${FOUNDER.intro}</p>${FOUNDER.groups.map(([t, a], i) => `<details class="fold" ${i < 1 ? 'open' : ''}><summary>${t}</summary>${list(a)}</details>`).join('')}</div></div>`;
 const contactBand = () => `<section class="closing" aria-labelledby="closing-h">${pic('close', { cls: 'bg' })}<div class="wrap"><h2 id="closing-h">${lines(['나를 돌보는 첫걸음,', '함께 시작해요.'])}</h2><div class="doors"><a href="${url('contact-program')}"><strong>프로그램 참여 문의</strong><span>개인 참여, 과정, 워크숍이 궁금하신 분</span></a><a href="${url('contact-partner')}"><strong>기관·기업 협력 문의</strong><span>출강, 교육, 공동 프로그램을 찾으시는 기관</span></a></div></div></section>`;
 
 export function header(route) {
@@ -116,26 +116,18 @@ ${pageHead(['구성원의 마음과 관계를', '돌보는 교육 파트너'], '
 <section class="sand pad"><div class="wrap"><h2>협력은 이렇게 진행됩니다</h2><ol class="flow"><li><h3>문의</h3><p>목적, 대상, 희망 시기를 알려 주세요.</p></li><li><h3>협의</h3><p>필요한 주제와 운영 방식을 함께 정합니다.</p></li><li><h3>설계</h3><p>프로그램과 담당 전문가를 구성합니다.</p></li><li><h3>운영</h3><p>역할과 책임 범위를 확정하고 진행합니다.</p></li></ol></div></section>
 ${contactBand()}`;
 
-const field = (id, label, input, hint = '') => `<div class="field"><label for="${id}">${label}</label>${input}${hint ? `<p class="hint">${hint}</p>` : ''}<p class="err" id="${id}-err" hidden></p></div>`;
-const inp = (id, name, type, req, ac) => `<input id="${id}" name="${name}" type="${type}" ${req ? 'required' : ''} autocomplete="${ac}" aria-describedby="${id}-err">`;
-const sel = (id, name, opts) => `<select id="${id}" name="${name}"><option value="">선택해 주세요</option>${opts.map(o => `<option>${o}</option>`).join('')}</select>`;
-const formEnd = pre => `${field(pre + '-msg', '문의 내용', `<textarea id="${pre}-msg" name="문의 내용" rows="6" required minlength="10" aria-describedby="${pre}-msg-err"></textarea>`)}
-<div class="field check"><input type="checkbox" id="${pre}-agree" required aria-describedby="${pre}-agree-err"><label for="${pre}-agree">문의 답변을 위한 개인정보 수집·이용에 동의합니다</label><a href="${url('privacy')}">처리방침 보기</a><p class="err" id="${pre}-agree-err" hidden></p></div>
-<button class="btn" type="submit">${CONTACT.endpoint ? '문의 보내기' : '문의 내용 정리하기'}</button><div class="result" role="status" tabindex="-1"></div>`;
-
-const contact = () => `
-${pageHead(['어떤 이야기든', '편하게 들려주세요'], '프로그램 참여와 기관·기업 협력, 두 가지 창구로 나누어 문의를 받습니다.')}
-<section class="wrap contact"><div class="tabs" role="tablist" aria-label="문의 종류"><button type="button" role="tab" id="contact-program" aria-controls="panel-program" aria-selected="true">프로그램 참여 문의</button><button type="button" role="tab" id="contact-partner" aria-controls="panel-partner" aria-selected="false" tabindex="-1">기관·기업 협력 문의</button></div>
-${CONTACT.endpoint ? '' : '<p class="notice">온라인 접수는 아직 연결 전입니다. 작성하신 내용은 전송되지 않으며, 정리된 문구를 복사해 두실 수 있습니다.</p>'}
-<form id="panel-program" role="tabpanel" aria-labelledby="contact-program" data-kind="프로그램 참여 문의" novalidate>
-${field('p-name', '이름', inp('p-name', '이름', 'text', 1, 'name'))}${field('p-tel', '연락처', inp('p-tel', '연락처', 'tel', 1, 'tel'))}${field('p-mail', '이메일 (선택)', inp('p-mail', '이메일', 'email', 0, 'email'))}${field('p-age', '연령대 (선택)', sel('p-age', '연령대', ['30대', '40대', '50대', '그 외']))}
-<fieldset class="field full"><legend>관심 프로그램 (여러 개 선택 가능)</legend><div class="chips">${PROGRAMS.map(p => `<label><input type="checkbox" id="p-i-${p.id}" name="관심 프로그램" value="${p.ko}"><span>${p.ko}</span></label>`).join('')}</div></fieldset>${formEnd('p')}</form>
-<form id="panel-partner" role="tabpanel" aria-labelledby="contact-partner" data-kind="기관·기업 협력 문의" novalidate hidden>
-${field('o-org', '기관·기업명', inp('o-org', '기관·기업명', 'text', 1, 'organization'))}${field('o-name', '담당자 이름', inp('o-name', '담당자', 'text', 1, 'name'))}${field('o-tel', '연락처', inp('o-tel', '연락처', 'tel', 1, 'tel'))}${field('o-mail', '이메일', inp('o-mail', '이메일', 'email', 1, 'email'))}${field('o-type', '기관 유형 (선택)', sel('o-type', '기관 유형', ['복지기관', '평생학습기관', '문화기관', '여성단체', '기업', '공공기관', '전문 파트너', '기타']))}${field('o-kind', '협력 형태 (선택)', sel('o-kind', '협력 형태', [...ORG.map(o => o.ko), '전문 파트너 협업', '아직 정하지 않음']))}${formEnd('o')}</form></section>`;
+const mailto = q => `mailto:${SITE.business.이메일}?subject=${encodeURIComponent(`[${q.ko}] `)}&body=${encodeURIComponent(q.ask.map(t => `${t}: `).join('\n\n'))}`;
+const contact = () => {
+  const mail = SITE.business.이메일;
+  return `
+${pageHead(['어떤 이야기든', '편하게 들려주세요'], '문의는 이메일로 받습니다. 아래 내용을 함께 적어 주시면 더 정확하게 답변드릴 수 있습니다.')}
+<section class="wrap padb"><div class="address">${mail ? `<p class="mail">${mail}</p><button class="btn line" type="button" data-copy="${mail}">주소 복사</button>` : '<p>문의받을 이메일 주소를 준비하고 있습니다. 곧 이 자리에서 안내해 드리겠습니다.</p>'}</div>
+${INQUIRY.map(q => `<article class="orgrow" id="contact-${q.id}"><h2>${q.ko}</h2><div><p class="big">${q.who}</p>${mail ? `<a class="btn" href="${mailto(q)}">메일 쓰기</a>` : ''}</div><div><p class="who">메일에 적어 주세요</p>${list(q.ask, 'ruled')}</div></article>`).join('')}</section>`;
+};
 
 const privacy = () => `
 ${pageHead(['개인정보 처리방침'], '운영 정보가 확정되면 이 페이지에 정식 처리방침을 게시합니다. 아래는 게시 전에 채워야 할 항목입니다.')}
-<section class="wrap padb"><dl class="facts wide">${[['수집 항목', '문의 양식 기준: 이름, 연락처, 이메일, 기관명, 연령대, 문의 내용'], ['이용 목적', '문의 확인과 답변'], ['보유 및 이용 기간', '확정 후 등록 예정'], ['제3자 제공 및 처리 위탁', '확정 후 등록 예정'], ['이용자의 권리와 행사 방법', '확정 후 등록 예정'], ['개인정보 보호책임자', '확정 후 등록 예정'], ['시행일', '확정 후 등록 예정']].map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></section>`;
+<section class="wrap padb"><dl class="facts wide">${[['수집 항목', '이메일 문의 시 보내 주신 이름, 연락처, 이메일 주소, 기관명, 문의 내용'], ['이용 목적', '문의 확인과 답변'], ['보유 및 이용 기간', '확정 후 등록 예정'], ['제3자 제공 및 처리 위탁', '확정 후 등록 예정'], ['이용자의 권리와 행사 방법', '확정 후 등록 예정'], ['개인정보 보호책임자', '확정 후 등록 예정'], ['시행일', '확정 후 등록 예정']].map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></section>`;
 
 const notFound = () => `<section class="wrap lost"><h1 tabindex="-1">${lines(['찾으시는 페이지가', '이곳에 없어요'])}</h1><p>주소가 바뀌었거나 잘못 입력되었을 수 있습니다.</p><div class="btns">${btn('home', '홈으로 가기')}${btn('program', '프로그램 살펴보기', 'line')}</div></section>`;
 
