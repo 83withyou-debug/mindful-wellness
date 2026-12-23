@@ -109,7 +109,12 @@ export const PARTNERS = [
   { field: '문화예술', text: '예술로 만나는 자기표현', img: 'fieldClay', name: null, title: null, quote: null },
   { field: '기업 전략', text: '일과 삶을 잇는 새로운 시도', img: 'fieldAroma', name: null, title: null, quote: null },
 ];
-export const PARTNER_STAGED = '사진은 협력 분야를 보여주기 위한 연출 이미지이며, 실제 파트너가 아닙니다.';
+export const PARTNER_STAGED = '인물 사진은 연출 이미지로, 파트너 본인의 모습이 아닙니다.';
+// 파트너 명단. 본인 사진을 받으면 위 PARTNERS 카드의 name, img로 옮깁니다.
+export const PARTNER_PEOPLE = [
+  ['김서현 교수', '교육·인문학 전문가'], ['박정은 대표', '경영·조직 컨설팅 전문가'],
+  ['최혜경 원장', '문화예술 전문가'], ['이수진 대표', '기업 전략 전문가'],
+];
 export const PARTNER_TILES = [['프로젝트별', '협력'], ['공동 기획과', '운영'], ['분야별', '전문가 연계'], ['역할과 자격', '사전 확인']];
 export const PARTNER_NOTICE = '파트너는 프로젝트별로 함께하는 협력 전문가 네트워크입니다. 회사의 직원이나 상근 인력을 의미하지 않으며, 협력 형태와 보수, 저작권, 개인정보 보호, 책임 범위는 개별 계약으로 정합니다.';
 

@@ -1,5 +1,5 @@
 // 공통 컴포넌트와 페이지 화면. 데이터는 content.js에서만 가져옵니다.
-import { SITE, INQUIRY, IMAGES, PROGRAMS, VALUES, STEPS, AGES, WELLNESS, FOUNDER, PARTNER_POINTS, PARTNERS, PARTNER_STAGED, PARTNER_TILES, PARTNER_NOTICE, ORG, NAV } from './content.js';
+import { SITE, INQUIRY, IMAGES, PROGRAMS, VALUES, STEPS, AGES, WELLNESS, FOUNDER, PARTNER_POINTS, PARTNERS, PARTNER_STAGED, PARTNER_PEOPLE, PARTNER_TILES, PARTNER_NOTICE, ORG, NAV } from './content.js';
 import { SIGNATURE } from './signature.js';
 
 export const ROUTES = ['home', 'about', 'program', ...PROGRAMS.map(p => 'program-' + p.id), 'wellness', 'partners', 'organizations', 'contact', 'privacy', '404'];
@@ -42,7 +42,7 @@ const partnerWall = () => `<div class="wall">${PARTNERS.map((p, i) => {
   const tile = `<p class="tile">${lines(PARTNER_TILES[i % PARTNER_TILES.length])}</p>`;
   const card = `<div class="person">${pic(p.img)}<div>${p.name ? `${p.quote ? `<p class="say">“${p.quote}”</p>` : ''}<h3>${p.name}</h3><p>${[p.title, p.field].filter(Boolean).join(', ')}</p>` : `<h3>${p.field}</h3><p>${p.text}</p>`}</div></div>`;
   return `<div>${i % 2 ? card + tile : tile + card}</div>`;
-}).join('')}</div>${PARTNERS.some(p => !p.name) ? `<p class="staged">${PARTNER_STAGED}</p>` : ''}`;
+}).join('')}</div>${PARTNERS.some(p => !p.name) ? `<p class="staged">${PARTNER_STAGED}</p>` : ''}<ul class="people" aria-label="함께하는 전문 파트너">${PARTNER_PEOPLE.map(([n, f]) => `<li><strong>${n}</strong><span>${f}</span></li>`).join('')}</ul>`;
 const contactBand = () => `<section class="closing" aria-labelledby="closing-h">${pic('close', { cls: 'bg' })}<div class="wrap"><h2 id="closing-h">${lines(['나를 돌보는 첫걸음,', '함께 시작해요.'])}</h2><div class="doors"><a href="${url('contact-program')}"><strong>프로그램 참여 문의</strong><span>개인 참여, 과정, 워크숍이 궁금하신 분</span></a><a href="${url('contact-partner')}"><strong>기관·기업 협력 문의</strong><span>출강, 교육, 공동 프로그램을 찾으시는 기관</span></a></div></div></section>`;
 
 export function header(route) {
