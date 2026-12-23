@@ -65,7 +65,7 @@ const values = () => `<ul class="values">${VALUES.map(([w, t]) => `<li><strong>$
 const home = () => `
 <section class="hero">${pic('hero', { cls: 'bg', eager: true, mobile: 'heroM' })}<div class="wrap"><div class="herotext"><p class="brand">MINDFUL WELLNESS</p><h1 tabindex="-1">${lines(SITE.slogan)}</h1><p>여성의 마음건강과 관계성장을 위한 문화심리·웰니스 프로그램을 통해 자신을 이해하고 타인과 소통하며 주체적인 삶을 만들어가도록 함께합니다.</p><div class="btns">${btn('about', '브랜드 알아보기')}${btn('program', '프로그램 살펴보기', 'line')}</div></div></div></section>
 
-<section class="pad"><div class="wrap split"><h2 class="xl">${lines(['나를 이해하는 시간,', '삶이 달라지는 시작.'])}</h2><div class="prose"><p class="big">일과 가족, 돌봄과 경력의 변화. 여러 역할을 지나오는 동안 정작 나의 마음은 뒤로 미뤄지곤 합니다.</p><p>마인드풀 웰니스는 30~50대 여성이 자신의 감정과 욕구를 살피고, 타인과 건강하게 소통하며, 새로운 가능성을 찾아가도록 돕습니다. 자기이해와 관계소통 교육을 중심에 두고 마음건강, 문화예술, 자기돌봄, 여성성장 프로그램을 하나로 연결합니다.</p>${more('about-story', '브랜드 스토리 보기')}</div></div><div class="wrap">${pic('circle', { cls: 'wide' })}</div></section>
+<section class="pad"><div class="wrap split"><h2 class="xl">${lines(['나를 이해하는 시간,', '삶이 달라지는 시작.'])}</h2><div class="prose"><p class="big">일과 가족, 돌봄과 경력의 변화. 여러 역할을 지나오는 동안 정작 나의 마음은 뒤로 미뤄지곤 합니다.</p><p>마인드풀 웰니스는 30~60대 여성이 자신의 감정과 욕구를 살피고, 타인과 건강하게 소통하며, 새로운 가능성을 찾아가도록 돕습니다. 자기이해와 관계소통 교육을 중심에 두고 마음건강, 문화예술, 자기돌봄, 여성성장 프로그램을 하나로 연결합니다.</p>${more('about-story', '브랜드 스토리 보기')}</div></div><div class="wrap">${pic('circle', { cls: 'wide' })}</div></section>
 
 <section class="green pad"><div class="wrap"><h2>${lines(['우리가 소중히 여기는', '다섯 가지 가치'])}</h2>${values()}</div></section>
 
@@ -99,7 +99,7 @@ ${contactBand()}`;
 const detail = p => `
 <header class="detail"><div><p class="crumb"><a href="${url('program')}">프로그램</a></p><h1 tabindex="-1">${p.ko}</h1><p class="en">${p.en}</p><p class="big">${p.intro}</p>${btn('contact-program', '이 프로그램 문의하기')}</div>${pic(p.img, { eager: true })}</header>
 <section class="pad"><div class="wrap split"><h2>${p.line}</h2><dl class="ruledl">${p.items.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></div></section>
-<section class="sand pad"><div class="wrap split"><h2>참여 안내</h2><div><dl class="facts"><div><dt>대상</dt><dd>30~50대 여성, 기관·기업·단체</dd></div><div><dt>진행 방식</dt><dd>소그룹 교육, 워크숍, 정기 과정, 기관 프로그램</dd></div><div><dt>일정과 장소</dt><dd>등록 예정</dd></div><div><dt>참가비</dt><dd>등록 예정</dd></div></dl>${p.note ? `<p class="note">${p.note}</p>` : ''}</div></div></section>
+<section class="sand pad"><div class="wrap split"><h2>참여 안내</h2><div><dl class="facts"><div><dt>대상</dt><dd>30~60대 여성, 기관·기업·단체</dd></div><div><dt>진행 방식</dt><dd>소그룹 교육, 워크숍, 정기 과정, 기관 프로그램</dd></div><div><dt>일정과 장소</dt><dd>등록 예정</dd></div><div><dt>참가비</dt><dd>등록 예정</dd></div></dl>${p.note ? `<p class="note">${p.note}</p>` : ''}</div></div></section>
 <section class="pad"><div class="wrap"><h2>함께 이어지는 프로그램</h2>${programGrid(p.id)}</div></section>`;
 
 const wellness = () => `
