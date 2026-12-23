@@ -4,9 +4,6 @@ import { createHash } from 'node:crypto';
 import { SITE, META, IMAGES } from './js/content.js';
 import { ROUTES, render, header, footer, setMode, setVersions, pathOf } from './js/views.js';
 
-// Vercel에서 빌드하면 실제 운영 주소를 자동으로 사용합니다.
-if (process.env.VERCEL_PROJECT_PRODUCTION_URL) SITE.origin = 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL;
-
 const FONTS = 'https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500&family=Playfair+Display:wght@400;500&display=swap';
 function page(route, mode) {
   setMode(mode);

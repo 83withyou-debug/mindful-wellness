@@ -4,7 +4,7 @@
 export const SITE = {
   name: 'MINDFUL WELLNESS',
   nameKo: '마인드풀 웰니스',
-  origin: 'https://example.com', // Vercel 배포 시 실제 주소로 자동 교체 (canonical, sitemap에 사용)
+  origin: 'https://mindfulwellness-kr.vercel.app', // 홈페이지 주소. 도메인을 구입하면 여기를 바꿉니다 (canonical, sitemap에 사용)
   searchable: false, // 정식 공개할 때 true로 바꾸면 검색 엔진에 노출됩니다
   slogan: ['마음을 돌보고,', '관계를 연결하고,', '함께 성장하다.'],
   business: { 상호: '마인드풀 웰니스 (MINDFUL WELLNESS)', 대표: '김현영', 사업자등록번호: null, 이메일: null, 주소: null },
