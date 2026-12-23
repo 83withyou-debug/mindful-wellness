@@ -29,6 +29,9 @@ export const IMAGES = {
   care: { src: 'care.webp', w: 1122, h: 1402, pos: '60% 48%', alt: '비 오는 밤 담요를 덮고 소파에 기대 쉬는 여성' },
   growth: { src: 'growth.webp', w: 1254, h: 1254, pos: '50% 40%', alt: '맑은 하늘 아래 산 정상에서 두 팔을 벌리고 웃는 여성' },
   aroma:   { src: 'aroma.webp', w: 1000, h: 1000, alt: '나무 마개를 덮은 향 오일 병과 말린 원료, 잎 가지' },
+  fieldMind: { src: 'field-mind.webp', w: 720, h: 936, alt: '햇살 아래 노트에 글을 쓰는 손' },
+  fieldTalk: { src: 'field-talk.webp', w: 720, h: 937, alt: '함께 만두를 빚는 손' },
+  fieldClay: { src: 'field-clay.webp', w: 720, h: 936, pos: '50% 40%', alt: '물레 위에서 그릇을 빚는 손' },
   close: { src: 'close.webp', w: 1672, h: 941, pos: '100% 70%', alt: '' },
 };
 
@@ -96,6 +99,15 @@ export const PARTNER_POINTS = [
   ['분야별 전문가 연계', '기관, 기업, 지역사회 사업에 필요한 분야의 전문가를 연결합니다.'],
   ['역할과 자격 확인', '참여자의 안전과 서비스 품질을 위해 역할, 자격, 책임 범위를 미리 확인합니다.'],
 ];
+// 파트너 모자이크. 지금은 협력 분야를 보여줍니다.
+// 실제 파트너가 확정되면 name과 quote(본인이 동의한 문구)를 채우고 img를 본인 사진으로 바꾸면 인물 카드가 됩니다.
+export const PARTNERS = [
+  { field: '마음건강·상담', text: '자기이해와 감정을 다루는 전문가', img: 'fieldMind', name: null, quote: null },
+  { field: '관계·소통 교육', text: '가족과 세대의 대화를 돕는 전문가', img: 'fieldTalk', name: null, quote: null },
+  { field: '문화예술·공예', text: '손으로 하는 표현을 이끄는 전문가', img: 'fieldClay', name: null, quote: null },
+  { field: '아로마·향기', text: '감각과 자기돌봄을 나누는 전문가', img: 'aroma', name: null, quote: null },
+];
+export const PARTNER_TILES = [['프로젝트별', '협력'], ['공동 기획과', '운영'], ['분야별', '전문가 연계'], ['역할과 자격', '사전 확인']];
 export const PARTNER_NOTICE = '파트너는 프로젝트별로 함께하는 협력 전문가 네트워크입니다. 회사의 직원이나 상근 인력을 의미하지 않으며, 협력 형태와 보수, 저작권, 개인정보 보호, 책임 범위는 개별 계약으로 정합니다.';
 
 export const ORG = [

@@ -1,5 +1,5 @@
 // 공통 컴포넌트와 페이지 화면. 데이터는 content.js에서만 가져옵니다.
-import { SITE, INQUIRY, IMAGES, PROGRAMS, VALUES, STEPS, AGES, WELLNESS, FOUNDER, PARTNER_POINTS, PARTNER_NOTICE, ORG, NAV } from './content.js';
+import { SITE, INQUIRY, IMAGES, PROGRAMS, VALUES, STEPS, AGES, WELLNESS, FOUNDER, PARTNER_POINTS, PARTNERS, PARTNER_TILES, PARTNER_NOTICE, ORG, NAV } from './content.js';
 import { SIGNATURE } from './signature.js';
 
 export const ROUTES = ['home', 'about', 'program', ...PROGRAMS.map(p => 'program-' + p.id), 'wellness', 'partners', 'organizations', 'contact', 'privacy', '404'];
@@ -38,6 +38,11 @@ const pageHead = (h, lead, extra = '') => `<header class="wrap pagehead"><h1 tab
 const programCard = p => `<li><a class="card" href="${url('program-' + p.id)}">${pic(p.img)}<h3>${p.ko}</h3><p class="en">${p.en}</p><p>${p.short}</p></a></li>`;
 const programGrid = (skip) => `<ul class="cards ${skip ? 'four' : ''}">${PROGRAMS.filter(p => p.id !== skip).map(programCard).join('')}</ul>`;
 const founderBlock = () => `<div class="wrap founder"><div class="who-is"><h2 class="sign"><span>${FOUNDER.name} 대표</span><svg viewBox="${SIGNATURE.viewBox}" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.2" fill-rule="evenodd" d="${SIGNATURE.path}"/></svg></h2><p class="role">${FOUNDER.role}<span class="en">${FOUNDER.roleEn}</span></p></div><div><p class="xbig">${FOUNDER.intro}</p>${FOUNDER.groups.map(([t, a], i) => `<details class="fold" ${i < 1 ? 'open' : ''}><summary>${t}</summary>${list(a)}</details>`).join('')}</div></div>`;
+const partnerWall = () => `<div class="wall">${PARTNERS.map((p, i) => {
+  const tile = `<p class="tile">${lines(PARTNER_TILES[i % PARTNER_TILES.length])}</p>`;
+  const card = `<div class="person">${pic(p.img)}<div>${p.name ? `<p class="say">${p.quote ? `“${p.quote}”` : p.field}</p><p>${p.name}${p.quote ? `, ${p.field}` : ''}</p>` : `<h3>${p.field}</h3><p>${p.text}</p>`}</div></div>`;
+  return `<div>${i % 2 ? card + tile : tile + card}</div>`;
+}).join('')}</div>`;
 const contactBand = () => `<section class="closing" aria-labelledby="closing-h">${pic('close', { cls: 'bg' })}<div class="wrap"><h2 id="closing-h">${lines(['나를 돌보는 첫걸음,', '함께 시작해요.'])}</h2><div class="doors"><a href="${url('contact-program')}"><strong>프로그램 참여 문의</strong><span>개인 참여, 과정, 워크숍이 궁금하신 분</span></a><a href="${url('contact-partner')}"><strong>기관·기업 협력 문의</strong><span>출강, 교육, 공동 프로그램을 찾으시는 기관</span></a></div></div></section>`;
 
 export function header(route) {
@@ -72,7 +77,7 @@ const home = () => `
 
 <section class="pad topline">${founderBlock()}</section>
 
-<section class="sand pad"><div class="wrap split"><div><h2>${lines(['분야를 넘어 함께하는', '전문 파트너'])}</h2>${more('partners', '파트너 네트워크 보기')}</div><div class="prose"><p class="big">특정 직종이나 분야에 머무르지 않고, 다양한 전문성과 경험을 가진 사람들과 프로젝트별로 협력합니다.</p><p>${PARTNER_NOTICE}</p></div></div></section>
+<section class="sand pad"><div class="wrap"><div class="center"><h2>분야를 넘어 함께하는 전문 파트너</h2><p class="big">다양한 전문성과 경험을 가진 사람들과 프로젝트별로 협력합니다.</p></div>${partnerWall()}<div class="center small"><p>${PARTNER_NOTICE}</p>${more('partners', '파트너 네트워크 보기')}</div></div></section>
 
 <section class="pad"><div class="wrap"><div class="row"><h2>${lines(['기관과 기업의 자리에도', '돌봄을 더합니다'])}</h2>${more('organizations', '협력 방식 보기')}</div><ul class="orgs">${ORG.map(o => `<li><a href="${url('organizations-' + o.id)}"><h3>${o.ko}</h3><p class="who">${o.who}</p><p>${o.text}</p></a></li>`).join('')}</ul></div></section>
 ${contactBand()}`;
@@ -104,7 +109,7 @@ ${contactBand()}`;
 
 const partners = () => `
 ${pageHead(['다름이 모여', '더 깊은 돌봄이 됩니다'], '마인드풀 웰니스는 다양한 분야의 전문성과 경험을 가진 사람들과 협력하는 열린 파트너 네트워크를 지향합니다.', btn('contact-partner', '파트너 협력 문의하기'))}
-<div class="bleed">${pic('circle', { eager: true })}</div>
+<section class="wrap" aria-label="협력 분야">${partnerWall()}</section>
 <section class="pad" id="partners-experts"><div class="wrap split"><h2>${lines(['함께 일하는', '방식'])}</h2><dl class="ruledl">${PARTNER_POINTS.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></div></section>
 <section class="green pad" id="partners-network"><div class="wrap split"><h2>${lines(['프로젝트마다 새로 꾸리는', '협력 네트워크'])}</h2><div class="prose"><p class="big">개인 프로그램부터 기관·기업·지역사회 사업까지, 목적에 맞는 전문가가 모여 함께 기획하고 운영합니다.</p><p>${PARTNER_NOTICE}</p><p>파트너 소개는 협력이 확정되는 대로 순차적으로 등록합니다.</p></div></div></section>
 ${contactBand()}`;
