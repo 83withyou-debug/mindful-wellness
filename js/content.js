@@ -107,7 +107,7 @@ export const PARTNERS = [
   { field: '교육·인문학', text: '나와 삶을 이해하는 배움', img: 'fieldMind', name: null, title: null, quote: null },
   { field: '경영·조직 컨설팅', text: '조직의 소통과 성장', img: 'fieldTalk', name: null, title: null, quote: null },
   { field: '문화예술', text: '예술로 만나는 자기표현', img: 'fieldClay', name: null, title: null, quote: null },
-  { field: '아로마·향기', text: '감각으로 만나는 자기돌봄', img: 'fieldAroma', name: null, title: null, quote: null },
+  { field: '기업 전략', text: '일과 삶을 잇는 새로운 시도', img: 'fieldAroma', name: null, title: null, quote: null },
 ];
 export const PARTNER_STAGED = '사진은 협력 분야를 보여주기 위한 연출 이미지이며, 실제 파트너가 아닙니다.';
 export const PARTNER_TILES = [['프로젝트별', '협력'], ['공동 기획과', '운영'], ['분야별', '전문가 연계'], ['역할과 자격', '사전 확인']];
