@@ -1,7 +1,8 @@
 // node build.mjs → index.html(미리보기용)과 dist/(배포용 정적 페이지)를 만듭니다.
-import { cp, mkdir, writeFile, rm } from 'node:fs/promises';
+import { cp, mkdir, writeFile, rm, readdir, readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { SITE, META, IMAGES } from './js/content.js';
-import { ROUTES, render, header, footer, setMode, pathOf } from './js/views.js';
+import { ROUTES, render, header, footer, setMode, setVersions, pathOf } from './js/views.js';
 
 // Vercel에서 빌드하면 실제 운영 주소를 자동으로 사용합니다.
 if (process.env.VERCEL_PROJECT_PRODUCTION_URL) SITE.origin = 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL;
@@ -31,6 +32,9 @@ ${route === 'home' && s ? `<script type="application/ld+json">${JSON.stringify({
 <script type="module" src="${b}js/app.js"></script>
 </body></html>`;
 }
+const versions = {};
+for (const f of await readdir('img')) versions[f] = createHash('sha256').update(await readFile('img/' + f)).digest('hex').slice(0, 8);
+setVersions(versions);
 await writeFile('index.html', page('home', 'hash'));
 await rm('dist', { recursive: true, force: true });
 for (const r of ROUTES) {

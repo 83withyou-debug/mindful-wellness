@@ -22,7 +22,10 @@ export function url(key) {
   return pathOf(route) + (section ? '#' + section : '');
 }
 export const pathOf = r => r === 'home' ? '/' : r.startsWith('program-') ? `/program/${r.slice(8)}/` : `/${r}/`;
-const asset = f => (mode === 'hash' ? 'img/' : '/img/') + f;
+// 사진 내용이 바뀌면 주소 뒤의 값도 바뀌어, 방문자 브라우저가 예전 사진을 보여주지 않습니다.
+let versions = {};
+export const setVersions = v => { versions = v; };
+const asset = f => mode === 'hash' ? 'img/' + f : `/img/${f}${versions[f] ? '?v=' + versions[f] : ''}`;
 
 /* ---------- 컴포넌트 ---------- */
 const btn = (key, text, kind = '') => `<a class="btn ${kind}" href="${url(key)}">${text}</a>`;
